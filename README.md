@@ -1,5 +1,20 @@
 # Dreamy Debugger
 
+<!-- DREAMY-QUICKSTART:START -->
+## Dùng nhanh
+
+Bản đồ API đọc từ source; xem signature tại file được dẫn trước khi gọi. Các thao tác dưới đây không thay thế hướng dẫn tích hợp hoặc bằng chứng runtime.
+
+- [`DreamyDebug.Init`](Runtime/Imported/Presentation/Scripts/DreamyDebug.cs)
+- [`DreamyDebug.GetDefaultCopyConsoleItemCallback`](Runtime/Imported/Presentation/Scripts/DreamyDebug.cs)
+
+**Asmdef:** `Dreamy.Debugger.Editor`, `Dreamy.Debugger.DirectQa`, `Dreamy.Debugger.Runtime`, `Dreamy.Debugger.Engine`, `Dreamy.Debugger.Foundation`, `Dreamy.Debugger.Presentation`, `Dreamy.Debugger.InputSystem`.
+
+**Dependency:** `com.unity.ugui` ≥ 2.0.0, `com.unity.modules.imgui` ≥ 1.0.0, `com.unity.modules.jsonserialize` ≥ 1.0.0, `com.unity.modules.unitywebrequest` ≥ 1.0.0, `com.unity.modules.imageconversion` ≥ 1.0.0, `com.unity.modules.screencapture` ≥ 1.0.0, `com.unity.modules.androidjni` ≥ 1.0.0, `com.unity.modules.animation` ≥ 1.0.0, `com.unity.modules.audio` ≥ 1.0.0, `com.unity.modules.physics` ≥ 1.0.0, `com.unity.modules.physics2d` ≥ 1.0.0, `com.unity.modules.particlesystem` ≥ 1.0.0.
+
+Cài dependency trước khi import sample. Khởi tạo tại composition root, truyền dependency xuống consumer; owner giải phóng subscription/tác vụ/handle khi kết thúc. Đọc README đầy đủ để chọn integration/sample đúng owner.
+<!-- DREAMY-QUICKSTART:END -->
+
 **v0.1.8 · Dreamy Game Studio · Unity 6000.0+**
 
 Working source also contains an **unreleased internal Scene inspection candidate**. See [Runtime inspection](Documentation~/RUNTIME_INSPECTION.md) for setup, editing policy, supported members and remaining validation gates. The published v0.1.8 tag does not contain this candidate.
