@@ -1,6 +1,6 @@
-# Upgrade to 0.3.0-preview.7
+# Upgrade to 0.3.0
 
-This is an internal preview of the existing Scene inspection, screenshot/reporting and relay setup candidate. Review Runtime inspection and platform support documentation before integrating. Preserve consumer-owned configurations, imported samples and service adapters. Merge local sample edits before importing into the new version folder; version preparation does not migrate serialized data, enable relay uploads or certify devices.
+This stable source version includes the existing Scene inspection, screenshot/reporting and relay setup features. Review Runtime inspection and platform support documentation before integrating. Preserve consumer-owned configurations, imported samples and service adapters. Merge local sample edits before importing into the new version folder; version preparation does not migrate serialized data, enable relay uploads or certify devices.
 
 ---
 

@@ -1,6 +1,6 @@
 # Support and verification matrix
 
-Current package: **v0.3.0-preview.7** (internal Scene inspection, screenshot and report preview). Version preparation does not close the device/performance or distribution gates. Checks and exact limits are in [RELEASE.md](RELEASE.md). Earlier preview build receipts are historical; build success alone does not prove device runtime or performance.
+Current package: **v0.3.0** (Scene inspection, screenshot and reporting). Version preparation does not close the device/performance or distribution gates. Checks and exact limits are in [RELEASE.md](RELEASE.md). Earlier preview build receipts are historical; build success alone does not prove device runtime or performance.
 
 | Capability | Implementation | Verification limit |
 | --- | --- | --- |

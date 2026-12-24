@@ -15,11 +15,11 @@ Bản đồ API đọc từ source; xem signature tại file được dẫn trư
 Cài dependency trước khi import sample. Khởi tạo tại composition root, truyền dependency xuống consumer; owner giải phóng subscription/tác vụ/handle khi kết thúc. Đọc README đầy đủ để chọn integration/sample đúng owner.
 <!-- DREAMY-QUICKSTART:END -->
 
-**v0.3.0-preview.7 · Dreamy Game Studio · Unity 6000.0+**
+**v0.3.0 · Dreamy Game Studio · Unity 6000.0+**
 
-The Git installation example below retains the published stable v0.1.8 tag. This preview preparation creates no tag or remote publication.
+Use the v0.3.0 source tag for this release. Version naming does not close the verification limits documented below.
 
-This **internal preview** contains Scene inspection, screenshot/reporting and relay setup changes. Preparing its version does not certify production or mobile readiness. See [Runtime inspection](Documentation~/RUNTIME_INSPECTION.md) for setup, editing policy, supported members and remaining validation gates. The published v0.1.8 tag does not contain this candidate.
+Version **0.3.0** contains Scene inspection, screenshot/reporting and relay setup changes. Physical-device and performance verification remain separate from the source release. See [Runtime inspection](Documentation~/RUNTIME_INSPECTION.md) for setup, editing policy, supported members and remaining validation gates.
 
 Debugger runtime độc lập cho Unity, gồm Console, cheat theo nhóm, Performance HUD, thông tin hệ thống và diagnostics. Hỗ trợ màn hình ngang/dọc và safe area; không cần Dreamy Core/UI hoặc cài Graphy riêng.
 
@@ -31,7 +31,7 @@ Hướng dẫn chi tiết có ảnh UI thật và animation tương tác, mở o
 
 1. Package Manager → **+ → Install package from Git URL**:
    ```text
-   https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger.git#v0.1.8
+   https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger.git#v0.3.0
    ```
    Với local package, chọn **Install package from disk** → `package.json`.
 2. Chờ compile rồi nhấn **Play**. Mặc định debugger tự khởi động, không cần sample hoặc prefab trong scene.
@@ -219,7 +219,7 @@ Prefab `ScreenshotTab`, `ScreenshotOverlay` và `ScreenshotHoldFeedback` đượ
 ### Cách 1: sửa sample để thử ngay
 
 1. **Package Manager → Dreamy Debugger → Samples → Debugger Quick Start → Import**.
-2. Unity chép source của preview vào `Assets/Samples/Dreamy Debugger/0.3.0-preview.7/Debugger Quick Start`. Sửa bản trong **Assets**, không sửa source package.
+2. Unity chép source của package vào `Assets/Samples/Dreamy Debugger/0.3.0/Debugger Quick Start`. Sửa bản trong **Assets**, không sửa source package.
 3. Play → 3 tap góc trái trên → PIN `0000` → Cheats có 8 control mẫu. Host tự đăng ký trong Editor/Development Build, không cần tạo scene demo hoặc gắn component.
 4. Tạo file `ProjectCheats.Testing.cs` bên cạnh `ProjectCheats.cs`:
 

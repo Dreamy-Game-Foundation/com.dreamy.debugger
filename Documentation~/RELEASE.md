@@ -1,8 +1,8 @@
-# Dreamy Debugger 0.3.0-preview.7 — 2026-12-24
+# Dreamy Debugger 0.3.0 — 2026-12-24
 
-Version preparation for the existing Scene inspection, screenshot/reporting and relay setup candidate. Package manifest, runtime VersionInfo and diagnostic User-Agent labels are synchronized. No release tag, remote publication or production/device certification is implied. Archive/version checks for this preparation are recorded in the sandbox under docs/evidence/package-maintenance-2026-12-24.
+Stable source version for the existing Scene inspection, screenshot/reporting and relay setup features. Package manifest, runtime VersionInfo and diagnostic User-Agent labels are synchronized. The source is released with tag v0.3.0 at the user’s request. Archive/version checks are recorded in the sandbox under docs/evidence/debugger/stable-0.3.0.
 
-Keep all platform/device, visual/performance, delivery and inherited commercial redistribution gates open. Earlier receipts below remain historical and do not certify this preview artifact.
+Keep all platform/device, visual/performance, delivery and inherited commercial redistribution gates open. Earlier receipts below remain historical and do not certify this source artifact.
 
 ---
 

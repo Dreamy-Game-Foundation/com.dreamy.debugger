@@ -25,7 +25,7 @@ TELEGRAM_TOKEN = re.compile(r'[0-9]+:[A-Za-z0-9_-]+')
 TELEGRAM_CHAT_ID = re.compile(r'-?[0-9]+|@[A-Za-z0-9_]+')
 TEST_DESTINATIONS = {'/reports/discord-test': 'discord', '/reports/telegram-test': 'telegram'}
 DISCORD_WEBHOOK = re.compile(r'https://discord\.com/api(?:/v\d+)?/webhooks/\d+/[A-Za-z0-9_-]+')
-DISCORD_USER_AGENT = 'DiscordBot (https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger, 0.3.0-preview.7)'
+DISCORD_USER_AGENT = 'DiscordBot (https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger, 0.3.0)'
 TELEGRAM_CAPTION_LIMIT = 1024
 DELIVERY_TEST_SOURCE = 'delivery-test'
 

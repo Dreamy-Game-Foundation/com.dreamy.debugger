@@ -127,7 +127,7 @@ class RelayTests(unittest.TestCase):
         self.assertTrue(url.endswith('?wait=true'))
         self.assertIn('multipart/form-data', content_type)
         self.assertEqual(request.call_args.kwargs['headers']['User-Agent'],
-                         'DiscordBot (https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger, 0.3.0-preview.7)')
+                         'DiscordBot (https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger, 0.3.0)')
         parts = multipart_fields(body, content_type)
         message = json.loads(parts['payload_json'])
         self.assertEqual(message['allowed_mentions'], {'parse': []})
