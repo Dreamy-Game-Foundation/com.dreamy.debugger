@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — Runtime Scene inspection, Screenshot and Bug Reporter
+## [0.3.0-preview.7] - 2026-12-24 — Runtime Scene inspection, Screenshot and Bug Reporter
 
 - Preserve relay HTTP status and sanitized failure categories for runtime/Editor diagnostics. Distinguish transport timeout/network failures from authentication, payload and rate-limit rejections without logging credentials or response bodies.
 
@@ -23,7 +23,7 @@
 - Add an Editor button to send one synthetic Discord report and show its relay receipt with a report ID.
 - Send Discord's required User-Agent from the reference relay so the standard Python client can reach the webhook.
 - Declare the Physics, Physics 2D and Particle System modules used by Runtime Scene inspection so an isolated consumer can install the package.
-- Keep package version at 0.1.8 pending candidate validation; platform/device, visual/performance and existing commercial redistribution gates remain open.
+- Prepare package/runtime version 0.3.0-preview.7 and synchronize diagnostic User-Agent version labels. This remains a preview: platform/device, visual/performance and existing commercial redistribution gates remain open.
 
 ## 0.1.8 — 2026-11-20 (Safe cheat value writes)
 

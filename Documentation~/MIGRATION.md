@@ -1,3 +1,9 @@
+# Upgrade to 0.3.0-preview.7
+
+This is an internal preview of the existing Scene inspection, screenshot/reporting and relay setup candidate. Review Runtime inspection and platform support documentation before integrating. Preserve consumer-owned configurations, imported samples and service adapters. Merge local sample edits before importing into the new version folder; version preparation does not migrate serialized data, enable relay uploads or certify devices.
+
+---
+
 # Upgrade to 0.1.8
 
 Update the package and rebuild the consumer. No dependency, player-save or PreferenceRevision migration is required. Existing imported samples remain project-owned; merge custom edits before importing into the 0.1.8 sample path.

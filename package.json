@@ -1,6 +1,6 @@
 {
   "name": "com.dreamy.debugger",
-  "version": "0.1.8",
+  "version": "0.3.0-preview.7",
   "displayName": "Dreamy Debugger",
   "description": "Independent internal Unity debugger with responsive overlay, grouped cheats, FPS HUD, gameplay screenshot mode with UI hiding and local storage management, durable reports and relay delivery.",
   "unity": "6000.0",

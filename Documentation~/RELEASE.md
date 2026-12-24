@@ -1,3 +1,11 @@
+# Dreamy Debugger 0.3.0-preview.7 — 2026-12-24
+
+Version preparation for the existing Scene inspection, screenshot/reporting and relay setup candidate. Package manifest, runtime VersionInfo and diagnostic User-Agent labels are synchronized. No release tag, remote publication or production/device certification is implied. Archive/version checks for this preparation are recorded in the sandbox under docs/evidence/package-maintenance-2026-12-24.
+
+Keep all platform/device, visual/performance, delivery and inherited commercial redistribution gates open. Earlier receipts below remain historical and do not certify this preview artifact.
+
+---
+
 # Dreamy Debugger v0.1.8 — Safe cheat value writes
 
 Source release dated 2026-11-20. Package manifest and runtime VersionInfo are 0.1.8. The user authorized committing and pushing the maintained debugger package and sandbox, including the annotated v0.1.8 source tag. Planet's Packages/ directory is intentionally left unchanged; its adapter fix remains game-owned and its package update/rebuilt APK are separate.
