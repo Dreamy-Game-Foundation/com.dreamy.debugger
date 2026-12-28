@@ -34,6 +34,11 @@ namespace Dreamy.Debugger.Presentation {
         public static DebuggerAssetCatalog Catalog;
         public static void ApplySkin(GameObject root) {
             if(root==null || Catalog==null)return;
+            // Keep the debugger's authored layer relationships above game loading/tutorial UI.
+            // Restrict remapping to legacy layers so repeated skin refreshes are idempotent.
+            foreach(var canvas in root.GetComponentsInChildren<Canvas>(true))
+                if(canvas.sortingOrder>=100 && canvas.sortingOrder<=127)
+                    canvas.sortingOrder+=32640;
             var font=Load<Font>("DreamyDebugger/Theme/Font");
             var mono=Load<Font>("DreamyDebugger/Theme/MonoFont");
             var medium=Load<Font>("DreamyDebugger/Theme/MediumFont");

@@ -96,7 +96,7 @@ private double nextReport,nextUpload;private int reportsThisSession;
 
             var authored=configuration;
             if(authored==null){authored=ScriptableObject.CreateInstance<DebuggerConfiguration>();runtimeConfig=authored;}else runtimeConfig=Instantiate(authored);
-            if(runtimeConfig.Mode==DebuggerMode.Off || runtimeConfig.Mode!=DebuggerMode.ReleaseDiagnostics && !Debug.isDebugBuild){Destroy(runtimeConfig);runtimeConfig=null;enabled=false;return;}
+            if(!DebuggerConfiguration.IsRuntimeEnabled(runtimeConfig.Mode,Debug.isDebugBuild)){Destroy(runtimeConfig);runtimeConfig=null;enabled=false;return;}
             AccessPolicy policy;
             try{policy=new AccessPolicy(runtimeConfig.RequiredTaps,runtimeConfig.Credential,tapGapSeconds:runtimeConfig.TapGapSeconds,sequenceSeconds:runtimeConfig.SequenceTimeoutSeconds,sessionSeconds:runtimeConfig.SessionSeconds,isPassphrase:runtimeConfig.Passphrase);}
             catch(ArgumentException){Status="Invalid access configuration; debugger disabled.";Destroy(runtimeConfig);runtimeConfig=null;enabled=false;return;}

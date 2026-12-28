@@ -12,10 +12,10 @@ namespace Dreamy.Debugger
         private SceneInspectionSession sceneInspection;
         private Transform inspectionServiceRoot, inspectionShortcutRoot;
         public bool CanInspectScene => hasPresentation && runtimeConfig != null && runtimeConfig.EnableSceneInspection &&
-            (runtimeConfig.Mode == DebuggerMode.Development || runtimeConfig.Mode == DebuggerMode.Qa) && Access != null && Access.IsUnlocked;
+            (runtimeConfig.Mode == DebuggerMode.Development || runtimeConfig.Mode == DebuggerMode.Qa || runtimeConfig.Mode == DebuggerMode.RuntimeCheats) && Access != null && Access.IsUnlocked;
         public bool CanEditScene => CanInspectScene && runtimeConfig.AllowSceneEditing;
         internal bool SceneInspectionEnabled => runtimeConfig != null && runtimeConfig.EnableSceneInspection &&
-            (runtimeConfig.Mode == DebuggerMode.Development || runtimeConfig.Mode == DebuggerMode.Qa);
+            (runtimeConfig.Mode == DebuggerMode.Development || runtimeConfig.Mode == DebuggerMode.Qa || runtimeConfig.Mode == DebuggerMode.RuntimeCheats);
         internal DebuggerConfiguration InspectionConfiguration => runtimeConfig;
         private Coroutine consoleReveal;
 

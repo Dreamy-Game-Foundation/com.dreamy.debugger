@@ -52,7 +52,7 @@ namespace Dreamy.Debugger
         private static DebuggerRuntime Create(DebuggerConfiguration config, DebuggerAssetCatalog catalog, bool automatic)
         {
             var mode = config != null ? config.Mode : DebuggerMode.Development;
-            if (mode == DebuggerMode.Off || !Debug.isDebugBuild && mode != DebuggerMode.ReleaseDiagnostics) return null;
+            if (!DebuggerConfiguration.IsRuntimeEnabled(mode, Debug.isDebugBuild)) return null;
             var root = new GameObject("Dreamy Debugger Runtime"); root.SetActive(false);
             var runtime = root.AddComponent<DebuggerRuntime>(); runtime.IsAutomatic = automatic;
             runtime.ConfigurationAsset = config; runtime.Catalog = catalog; root.SetActive(true);

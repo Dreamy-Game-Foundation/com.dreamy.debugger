@@ -1,13 +1,17 @@
 using UnityEngine;
 namespace Dreamy.Debugger {
     public enum ReportingMode { Relay = 0, LocalOnly = 1, DirectQa = 2 }
-    public enum DebuggerMode { Off, Development, Qa, ReleaseDiagnostics }
+    public enum DebuggerMode { Off = 0, Development = 1, Qa = 2, ReleaseDiagnostics = 3, RuntimeCheats = 4 }
     public enum HudPosition { TopRight, TopLeft, BottomRight, BottomLeft, Free }
     public enum HudMode { Off, FpsOnly, Compact, Detailed }
     [CreateAssetMenu(menuName="Dreamy/Debugger/Configuration",fileName="DebuggerConfiguration")]
     public sealed class DebuggerConfiguration : ScriptableObject {
         [Header("Access")]
+        [Tooltip("Runtime Cheats includes the full debugger and cheats even without Development Build. Access still requires the configured gesture and credential.")]
         public DebuggerMode Mode=DebuggerMode.Development;
+        public static bool IsRuntimeEnabled(DebuggerMode mode, bool developmentBuild) =>
+            mode==DebuggerMode.RuntimeCheats || mode==DebuggerMode.ReleaseDiagnostics ||
+            developmentBuild && (mode==DebuggerMode.Development || mode==DebuggerMode.Qa);
         [Range(1,20)]public int RequiredTaps=3;
         [Range(.1f,2)]public float TapGapSeconds=.4f;
         [Range(.5f,10)]public float SequenceTimeoutSeconds=2.5f;

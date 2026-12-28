@@ -28,7 +28,7 @@ namespace Dreamy.Debugger.Editor
             Cleanup();
             var source=DebuggerEditorStartup.Resolve();
             DebuggerBuildVerification.ValidateReportConfiguration(source.Configuration, target, development);
-            if(source.Configuration.Mode==DebuggerMode.Off || !development && source.Configuration.Mode!=DebuggerMode.ReleaseDiagnostics)return;
+            if(!DebuggerConfiguration.IsRuntimeEnabled(source.Configuration.Mode,development))return;
             if(Directory.Exists(Stage) || File.Exists(Stage))throw new BuildFailedException("Debugger build staging path is occupied: "+Stage);
             Directory.CreateDirectory(Stage);File.WriteAllText(Marker,"Dreamy.Debugger.Startup/1");staged=true;
             try
@@ -42,7 +42,7 @@ namespace Dreamy.Debugger.Editor
                 payload.Configuration=UnityEngine.Object.Instantiate(source.Configuration);
                 payload.Configuration.hideFlags=HideFlags.None;
                 payload.Configuration.name="Build configuration";
-                payload.Catalog=development?source.Catalog:null;
+                payload.Catalog=source.Configuration.Mode!=DebuggerMode.ReleaseDiagnostics?source.Catalog:null;
                 var path=Stage+"/Resources/DreamyDebugger/Startup.asset";
                 AssetDatabase.CreateAsset(payload,path);AssetDatabase.AddObjectToAsset(payload.Configuration,payload);AssetDatabase.SaveAssets();
             }

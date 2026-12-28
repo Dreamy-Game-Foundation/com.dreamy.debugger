@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Dreamy.Debugger.Sample
 {
-    /// <summary>Imported sample auto-registers in debug builds. Values remain in memory.</summary>
+    /// <summary>Imported sample auto-registers in debug builds and RuntimeCheats mode. Values remain in memory.</summary>
     [DisallowMultipleComponent]
     public sealed class ProjectCheatHost : MonoBehaviour
     {
@@ -19,7 +19,11 @@ namespace Dreamy.Debugger.Sample
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void InstallSample()
         {
-            if (!Debug.isDebugBuild || FindObjectsByType<ProjectCheatHost>(FindObjectsInactive.Include,
+            var mode = DebuggerRuntime.Instance != null && DebuggerRuntime.Instance.ConfigurationAsset != null
+                ? DebuggerRuntime.Instance.ConfigurationAsset.Mode
+                : DebuggerBootstrap.Resolve()?.Configuration?.Mode ?? DebuggerMode.Development;
+            if (!DebuggerConfiguration.IsRuntimeEnabled(mode, Debug.isDebugBuild) || mode == DebuggerMode.ReleaseDiagnostics ||
+                FindObjectsByType<ProjectCheatHost>(FindObjectsInactive.Include,
                     FindObjectsSortMode.None).Length != 0) return;
             var root = new GameObject("Dreamy Sample Cheats");
             root.SetActive(false);

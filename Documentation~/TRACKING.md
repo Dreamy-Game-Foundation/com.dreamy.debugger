@@ -1,3 +1,9 @@
+# Current checkpoint - v0.3.1
+
+2026-12-29. Prepare the package-only Runtime Cheats and entry/input fix release. Fetch and preserve upstream 0.3.0 history, align current version labels, and record post-version checks under `.dreamy/evidence/debugger-release-0.3.1` in the parent sandbox. Target is `main`; no tag, store upload or consumer-project push is included. Earlier checkpoints are historical.
+
+---
+
 # Current checkpoint — Screenshot and Bug Reporter candidate
 
 2026-11-25. Screenshot profiles, persistent UI hiding, report capture/export, durable delivery, and the Editor Discord test are implemented on the unreleased `0.1.8` line. The standalone relay sends Discord's required User-Agent. After the fix, the live relay recorded nine successful Discord deliveries, eight synthetic Editor tests and one report with JPEG.

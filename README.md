@@ -15,11 +15,11 @@ Bản đồ API đọc từ source; xem signature tại file được dẫn trư
 Cài dependency trước khi import sample. Khởi tạo tại composition root, truyền dependency xuống consumer; owner giải phóng subscription/tác vụ/handle khi kết thúc. Đọc README đầy đủ để chọn integration/sample đúng owner.
 <!-- DREAMY-QUICKSTART:END -->
 
-**v0.3.0 · Dreamy Game Studio · Unity 6000.0+**
+**v0.3.1 · Dreamy Game Studio · Unity 6000.0+**
 
-Use the v0.3.0 source tag for this release. Version naming does not close the verification limits documented below.
+Install the current source from `main`, or pin the release commit for reproducible builds. Verification limits are documented below.
 
-Version **0.3.0** contains Scene inspection, screenshot/reporting and relay setup changes. Physical-device and performance verification remain separate from the source release. See [Runtime inspection](Documentation~/RUNTIME_INSPECTION.md) for setup, editing policy, supported members and remaining validation gates.
+Version **0.3.1** adds Runtime Cheats without Development Build and fixes debugger entry behind loading UI and device cutouts. It includes the existing Scene inspection, screenshot/reporting and relay setup features. Physical-device and performance verification remain separate from the source release. See [Runtime inspection](Documentation~/RUNTIME_INSPECTION.md) for setup, editing policy, supported members and remaining validation gates.
 
 Debugger runtime độc lập cho Unity, gồm Console, cheat theo nhóm, Performance HUD, thông tin hệ thống và diagnostics. Hỗ trợ màn hình ngang/dọc và safe area; không cần Dreamy Core/UI hoặc cài Graphy riêng.
 
@@ -31,7 +31,7 @@ Hướng dẫn chi tiết có ảnh UI thật và animation tương tác, mở o
 
 1. Package Manager → **+ → Install package from Git URL**:
    ```text
-   https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger.git#v0.3.0
+   https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger.git#main
    ```
    Với local package, chọn **Install package from disk** → `package.json`.
 2. Chờ compile rồi nhấn **Play**. Mặc định debugger tự khởi động, không cần sample hoặc prefab trong scene.
@@ -105,7 +105,7 @@ Lựa chọn configuration lưu tại `ProjectSettings/DreamyDebuggerSettings.as
 
 | Trường | Ý nghĩa / mặc định |
 |---|---|
-| `Mode` | `Development` mặc định; `Off` tắt runtime. `Development`/`Qa` chỉ khởi tạo trong Editor hoặc Development Build. `ReleaseDiagnostics` cho phép diagnostics ở build thường, không tạo panel/HUD và không cho chạy cheat. |
+| `Mode` | `Development` mặc định; `Off` tắt runtime. `Development`/`Qa` chỉ khởi tạo trong Editor hoặc Development Build. `RuntimeCheats` giữ đầy đủ panel, cheat, HUD, screenshot và scene inspection trên cả build thường, vẫn yêu cầu gesture/PIN. `ReleaseDiagnostics` cho phép diagnostics ở build thường, không tạo panel/HUD và không cho chạy cheat. |
 | `RequiredTaps`, `TapPosition` | Số tap và góc kích hoạt; mặc định **3 tap, góc trên trái**. |
 | `Credential`, `Passphrase` | PIN mặc định **0000**; bật Passphrase nếu cần nhập chuỗi thay PIN. |
 | `SessionSeconds` | Thời gian phiên unlock; mặc định 300 giây. |
@@ -164,7 +164,7 @@ PNG gốc có tên theo scene và thời gian UTC, mặc định lưu ở `Appli
 
 ### Nâng cấp từ 0.1.7
 
-- Cập nhật package lên `v0.1.8` rồi build/cài lại app. Không cần đổi API đăng ký cheat, dependency, player save hay PreferenceRevision. Sample đã import là bản sao: merge phần tùy chỉnh trước khi import lại vào thư mục 0.1.8.
+- Cập nhật package lên `v0.3.1` rồi build/cài lại app. Không cần đổi API đăng ký cheat, dependency, player save hay PreferenceRevision. Sample đã import là bản sao: merge phần tùy chỉnh trước khi import lại vào thư mục 0.3.1.
 - Khi setter bị lỗi, control đọc lại trạng thái thật, hiện Unavailable và ghi warning thay vì để exception thoát khỏi callback UI. Getter thành công ở lần refresh sau cho phép control hồi phục. Dữ liệu cập nhật toggle không tự phát sinh thao tác input.
 - Control không tự coi giá trị vừa bấm là đã được áp dụng. Backend có thể từ chối hoặc chuẩn hóa yêu cầu; getter vẫn là nguồn trạng thái hiển thị.
 - `CheatRegistry.Set/Execute` gọi trực tiếp vẫn có thể ném exception. Adapter game nên trả kết quả/trạng thái cho trường hợp lệnh chưa khả dụng và kiểm tra điều kiện ở thời điểm thực thi; package không tự bật God Mode ngoài trận hoặc bỏ qua quyền/xác nhận.
@@ -407,7 +407,9 @@ Reflection cần giữ type/member. Tạo `Assets/Debugging/link.xml` cho contai
 
 Nếu dùng asmdef, thay `Assembly-CSharp` bằng **name trong asmdef của game**. Đổi namespace/type thì sửa `fullname`. Partial không tạo type riêng nên chỉ cần giữ container một lần. Giữ `link.xml` của sample nếu vẫn dùng sample.
 
-Trước khi giao build: bật **Development Build** khi dùng Development/Qa, kiểm tra mở PIN, control đọc/ghi đúng service, xác nhận grant/reset, disable owner thì option được gỡ và chạy thử trên build IL2CPP. Editor compile thành công không chứng minh reflection còn đủ sau stripping.
+Để dùng đầy đủ cheat mà không bật **Development Build**: mở **Window → Dreamy Debugger → Settings → Access**, chọn configuration của project và đặt **Mode = Runtime Cheats**. Build bình thường; gesture/PIN và quyền sửa scene vẫn theo configuration. Reports dùng **Local Only** hoặc **Relay**; **Direct QA** vẫn yêu cầu Development Build.
+
+Trước khi giao build: bật **Development Build** khi dùng Development/Qa hoặc chọn **Runtime Cheats** nếu cần cheat trên build thường, kiểm tra mở PIN, control đọc/ghi đúng service, xác nhận grant/reset, disable owner thì option được gỡ và chạy thử trên build IL2CPP. Editor compile thành công không chứng minh reflection còn đủ sau stripping.
 
 ## Lỗi thường gặp
 

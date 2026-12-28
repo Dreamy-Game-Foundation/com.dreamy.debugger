@@ -201,6 +201,12 @@ namespace Dreamy.Debugger.Presentation.Services.Implementation
             }
         }
 
+        private void LateUpdate()
+        {
+            // Device Simulator, rotation and display resizing can change the cutout.
+            if (_trigger != null) SetTriggerPosition(_trigger.TriggerTransform, _position);
+        }
+
         private static void SetTriggerPosition(RectTransform t, PinAlignment position)
         {
             var pivotX = 0f;
@@ -240,7 +246,12 @@ namespace Dreamy.Debugger.Presentation.Services.Implementation
             }
 
             t.pivot = new Vector2(pivotX, pivotY);
-            t.anchorMax = t.anchorMin = new Vector2(posX, posY);
+            var width = Mathf.Max(1, Screen.width);
+            var height = Mathf.Max(1, Screen.height);
+            var safe = Screen.safeArea;
+            var min = new Vector2(Mathf.Clamp01(safe.xMin / width), Mathf.Clamp01(safe.yMin / height));
+            var max = new Vector2(Mathf.Clamp01(safe.xMax / width), Mathf.Clamp01(safe.yMax / height));
+            t.anchorMax = t.anchorMin = new Vector2(Mathf.Lerp(min.x, max.x, posX), Mathf.Lerp(min.y, max.y, posY));
         }
     }
 }

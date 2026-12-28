@@ -1,3 +1,13 @@
+# Dreamy Debugger 0.3.1 - 2026-12-29
+
+Source update for opt-in Runtime Cheats in regular player builds, safe-area entry placement, and debugger input/rendering above game loading/tutorial canvases. Manifest, runtime VersionInfo and diagnostic/relay User-Agent versions are synchronized. Gesture/PIN and scene editing permissions remain enforced; Direct QA reporting still requires Development Build.
+
+The sandbox previously passed 65 focused EditMode and 15 PlayMode tests and verified native Windows corner/keypad clicks on the Dreamy runtime with 34 registered game cheats. Fresh post-version checks and archive receipts are recorded under `.dreamy/evidence/debugger-release-0.3.1` in the parent sandbox. Those Editor checks do not certify Android/iOS players, IL2CPP stripping, physical-device runtime or a fresh Git install.
+
+This update is prepared for the package repository's `main` branch. No version tag or store publication is implied. Required dependencies, package assembly references, serialized asset GUIDs and existing debugger mode values are preserved.
+
+---
+
 # Dreamy Debugger 0.3.0 — 2026-12-24
 
 Stable source version for the existing Scene inspection, screenshot/reporting and relay setup features. Package manifest, runtime VersionInfo and diagnostic User-Agent labels are synchronized. The source is released with tag v0.3.0 at the user’s request. Archive/version checks are recorded in the sandbox under docs/evidence/debugger/stable-0.3.0.

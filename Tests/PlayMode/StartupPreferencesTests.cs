@@ -37,6 +37,29 @@ namespace Dreamy.Debugger.Tests
         }
         [UnitySetUp]public IEnumerator SetUp(){provider=DebuggerBootstrap.AssetProvider;assets=ScriptableObject.CreateInstance<DebuggerStartupAssets>();defaults=ScriptableObject.CreateInstance<DebuggerConfiguration>();defaults.PersistRuntimePreferences=false;assets.Configuration=defaults;assets.Catalog=AssetDatabase.LoadAssetAtPath<DebuggerAssetCatalog>("Packages/com.dreamy.debugger/Runtime/Prefabs/DebuggerAssets.asset");DebuggerBootstrap.AssetProvider=()=>assets;if(DebuggerRuntime.Instance!=null)Object.Destroy(DebuggerRuntime.Instance.gameObject);yield return null;yield return null;}
         [UnityTearDown]public IEnumerator TearDown(){DebuggerBootstrap.AssetProvider=provider;Object.Destroy(assets);Object.Destroy(defaults);if(root!=null)Object.Destroy(root);if(DebuggerRuntime.Instance!=null)Object.Destroy(DebuggerRuntime.Instance.gameObject);if(config!=null)Object.Destroy(config);yield return null;yield return null;}
+        [UnityTest]public IEnumerator RuntimeCheatsKeepsFullUiAndCheatsBehindAccessSession()
+        {
+            defaults.Mode=DebuggerMode.RuntimeCheats;defaults.AllowSceneEditing=true;
+            var runtime=DebuggerBootstrap.Initialize();
+            Assert.That(runtime,Is.Not.Null);Assert.That(runtime.Screenshots,Is.Not.Null);
+            Assert.That(DebuggerBootstrap.Initialize(),Is.SameAs(runtime));
+            var executions=0;
+            using(var lease=runtime.Cheats.Register(new[]{Dreamy.Debugger.Options.CheatOption.Button("runtime-mode.test","Test","Execute",()=>executions++)}))
+            {
+                Assert.That(runtime.CanCheat,Is.False);Assert.That(runtime.CanInspectScene,Is.False);
+                Assert.Throws<UnauthorizedAccessException>(()=>runtime.Cheats.Execute("runtime-mode.test"));
+                runtime.Open(DefaultTabs.Options);yield return null;
+                Assert.That(runtime.Access.IsPromptOpen,Is.True);
+                runtime.Access.SubmitPin("0000");
+                Assert.That(runtime.CanCheat,Is.True);Assert.That(runtime.CanInspectScene,Is.True);Assert.That(runtime.CanEditScene,Is.True);
+                runtime.Cheats.Execute("runtime-mode.test");Assert.That(executions,Is.EqualTo(1));
+                runtime.SetHud(HudMode.Compact);Assert.That(runtime.Hud,Is.Not.Null);
+                runtime.Relock();Assert.That(runtime.CanCheat,Is.False);Assert.That(runtime.CanInspectScene,Is.False);
+                Assert.Throws<UnauthorizedAccessException>(()=>runtime.Cheats.Execute("runtime-mode.test"));
+                Assert.That(executions,Is.EqualTo(1));
+            }
+        }
+
         [UnityTest]public IEnumerator DefaultsNeedNoSceneHostAndManualInitializeIsIdempotent()
         {
             var runtime=DebuggerBootstrap.Initialize();Assert.That(runtime,Is.Not.Null);Assert.That(runtime.Catalog,Is.Not.Null);
@@ -147,9 +170,61 @@ namespace Dreamy.Debugger.Tests
             foreach(PinAlignment position in Enum.GetValues(typeof(PinAlignment))){
                 yield return Create(new MemoryStore(),position);
                 Assert.That(ServiceManager.GetService<IDebugTriggerService>().Position,Is.EqualTo(position));
+                Canvas.ForceUpdateCanvases();
+                var trigger=Object.FindFirstObjectByType<Dreamy.Debugger.Presentation.UI.Controls.MultiTapButton>();
+                Assert.That(trigger,Is.Not.Null);
+                var corners=new Vector3[4];((RectTransform)trigger.transform).GetWorldCorners(corners);
+                var safe=Screen.safeArea;
+                foreach(var corner in corners){
+                    var point=RectTransformUtility.WorldToScreenPoint(null,corner);
+                    Assert.That(point.x,Is.InRange(safe.xMin-2,safe.xMax+2),position.ToString());
+                    Assert.That(point.y,Is.InRange(safe.yMin-2,safe.yMax+2),position.ToString());
+                }
                 Object.Destroy(root);Object.Destroy(config);yield return null;yield return null;
             }
         }
+        [UnityTest]public IEnumerator PointerEntryAndPinStayClickableAboveGameLoadingAndTutorialUi()
+        {
+            yield return Create(new MemoryStore());
+            var runtime=DebuggerRuntime.Instance;
+            // Other independently installed debugger packages can auto-start in this consumer.
+            // Isolate their trigger raycasters while keeping the real game blocker active.
+            var competing=Object.FindObjectsByType<UnityEngine.UI.GraphicRaycaster>(FindObjectsSortMode.None)
+                .Where(r=>r.enabled && r.GetComponentsInChildren<MonoBehaviour>(true).Any(c=>c!=null && c.GetType().Name=="MultiTapButton" && c.GetType()!=typeof(Dreamy.Debugger.Presentation.UI.Controls.MultiTapButton))).ToArray();
+            foreach(var raycaster in competing)raycaster.enabled=false;
+            try {
+
+            var blocker=new GameObject("Game loading blocker",typeof(RectTransform),typeof(Canvas),typeof(UnityEngine.UI.GraphicRaycaster));
+            blocker.transform.SetParent(root.transform,false);
+            var canvas=blocker.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=30000;
+            var background=new GameObject("Loading background",typeof(RectTransform),typeof(UnityEngine.UI.Image));
+            background.transform.SetParent(blocker.transform,false);
+            var rect=(RectTransform)background.transform;rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=rect.offsetMax=Vector2.zero;
+            yield return null;
+            Action<GameObject> click=target=>{
+                Canvas.ForceUpdateCanvases();
+                var corners=new Vector3[4];((RectTransform)target.transform).GetWorldCorners(corners);
+                var data=new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current){position=RectTransformUtility.WorldToScreenPoint(null,(corners[0]+corners[2])*.5f),button=UnityEngine.EventSystems.PointerEventData.InputButton.Left};
+                var hits=new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+                UnityEngine.EventSystems.EventSystem.current.RaycastAll(data,hits);
+                Assert.That(hits.Count,Is.GreaterThan(0));
+                Assert.That(UnityEngine.EventSystems.ExecuteEvents.GetEventHandler<UnityEngine.EventSystems.IPointerClickHandler>(hits[0].gameObject),Is.EqualTo(target),"Game UI must not intercept debugger input");
+                UnityEngine.EventSystems.ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);
+            };
+            var trigger=Object.FindFirstObjectByType<Dreamy.Debugger.Presentation.UI.Controls.MultiTapButton>();
+            for(var i=0;i<3;i++){click(trigger.gameObject);Assert.That(runtime.Access.IsPromptOpen,Is.EqualTo(i==2));yield return null;}
+            yield return null;
+            var pin=Object.FindFirstObjectByType<Dreamy.Debugger.Presentation.UI.Controls.PinEntryControl>();
+            Assert.That(pin,Is.Not.Null);
+            for(var i=0;i<4;i++){click(pin.NumberButtons[0].gameObject);yield return null;}
+            Assert.That(runtime.Access.IsUnlocked,Is.True);
+            Assert.That(DreamyDebug.Instance.IsDebugPanelVisible,Is.True);
+            Assert.That(runtime.CanCheat,Is.True);
+            var prompt=AssetDatabase.LoadAssetAtPath<GameObject>("Packages/com.dreamy.debugger/Runtime/Prefabs/ConfirmationPrompt.prefab");
+            Assert.That(prompt.GetComponentInChildren<Canvas>(true).sortingOrder,Is.GreaterThan(32763));
+            } finally { foreach(var raycaster in competing)if(raycaster!=null)raycaster.enabled=true; }
+        }
+
         [UnityTest]public IEnumerator DisabledOwnerCanRestartWithoutDuplicateServices()
         {
             yield return Create(new MemoryStore());var runtime=DebuggerRuntime.Instance;runtime.SetHud(HudMode.Compact);runtime.enabled=false;runtime.enabled=true;

@@ -17,7 +17,7 @@ namespace Dreamy.Debugger.Editor {
                 if(!release)continue;
                 var mode=runtime.ConfigurationAsset==null?DebuggerMode.Development:runtime.ConfigurationAsset.Mode;
                 if(mode==DebuggerMode.ReleaseDiagnostics)runtime.Catalog=null;
-                else if(mode!=DebuggerMode.ReleaseDiagnostics)UnityEngine.Object.DestroyImmediate(runtime);
+                else if(!DebuggerConfiguration.IsRuntimeEnabled(mode,false))UnityEngine.Object.DestroyImmediate(runtime);
             }
         }
     }

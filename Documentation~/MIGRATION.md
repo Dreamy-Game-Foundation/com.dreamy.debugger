@@ -1,3 +1,11 @@
+# Upgrade to 0.3.1
+
+Update `com.dreamy.debugger` and rebuild the consumer. Set **Mode = Runtime Cheats** in the project-owned configuration to keep the full debugger in regular builds without Development Build. Existing Development/QA configurations retain their build restrictions, gesture/PIN and editing permissions. Use Local Only or Relay for regular-build reporting; Direct QA remains Development-only.
+
+Debugger canvases now use a high overlay range (32740-32767); confirmation is at 32764. Custom game overlays in that range should reserve space for the debugger. Merge consumer-owned sample edits before reimporting into the 0.3.1 sample folder. No player-save, serialized mode, meta GUID, required dependency or assembly migration is needed.
+
+---
+
 # Upgrade to 0.3.0
 
 This stable source version includes the existing Scene inspection, screenshot/reporting and relay setup features. Review Runtime inspection and platform support documentation before integrating. Preserve consumer-owned configurations, imported samples and service adapters. Merge local sample edits before importing into the new version folder; version preparation does not migrate serialized data, enable relay uploads or certify devices.

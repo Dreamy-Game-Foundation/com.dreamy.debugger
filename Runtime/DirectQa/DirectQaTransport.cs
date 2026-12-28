@@ -37,8 +37,8 @@ namespace Dreamy.Debugger.Reporting.DirectQa
             using (var hash = SHA256.Create()) destinationHash = BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(identity))).Replace("-", "").ToLowerInvariant();
             client = new HttpClient(handler ?? new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(15) };
             var userAgent = endpoint.Host == "discord.com"
-                ? "DiscordBot (https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger, 0.3.0)"
-                : "DreamyDebugger-QA/0.3.0";
+                ? "DiscordBot (https://github.com/Dreamy-Game-Foundation/com.dreamy.debugger, 0.3.1)"
+                : "DreamyDebugger-QA/0.3.1";
             client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", userAgent);
         }
 

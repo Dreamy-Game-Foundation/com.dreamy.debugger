@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.1] - 2026-12-29 - Runtime Cheats and debugger entry fixes
+
+- Add opt-in `RuntimeCheats` mode for full runtime cheats, panel, HUD, screenshots and configured scene inspection/editing without Development Build. Preserve existing serialized mode values and gesture/PIN access checks.
+- Retain the startup UI catalog and scene-owned debugger runtimes in regular builds when Runtime Cheats is selected. Direct QA reporting still requires Development Build; regular builds use Local Only or Relay.
+- Keep the hidden tap trigger inside the device safe area through rotation and Simulator viewport changes.
+- Place debugger trigger, PIN, panel and confirmation canvases above game loading/tutorial UI while preserving their relative ordering, so game overlays cannot intercept debugger entry.
+- Allow the Quick Start cheat host to register in Runtime Cheats mode. Add build-policy, payload, safe-area and pointer/keypad regressions.
+- Synchronize manifest, runtime/diagnostic versions, relay User-Agent and current setup/release documentation at 0.3.1. Required dependencies and package assembly references are unchanged.
+- Prior to version preparation, the Dreamy sandbox passed 65 focused EditMode and 15 PlayMode tests; native Windows clicks opened the Dreamy panel with 34 registered game cheats. Version/archive and post-version checks are recorded separately. Android/iOS player, IL2CPP stripping and physical-device validation remain unverified.
+
+
 ## [0.3.0] - 2026-12-24 — Runtime Scene inspection, Screenshot and Bug Reporter
 
 - Preserve relay HTTP status and sanitized failure categories for runtime/Editor diagnostics. Distinguish transport timeout/network failures from authentication, payload and rate-limit rejections without logging credentials or response bodies.
